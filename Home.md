@@ -1,10 +1,13 @@
-rd “C:\Program Files (x86)\Windows Kits\10\Assessment and Deployment Kit\Windows Preinstallation Environment” /s /q
+cd ..\Windows Preinstallation Environment
 
-dir “C:\Program Files (x86)\Windows Kits\10\Assessment and Deployment Kit”
+copype.cmd amd64 C:\bootcd
 
+dism /mount-image /imagefile:C:\bootcd\media\sources\boot.wim /mountdir:c:\bootcd\mount /index:1
 
-md “\Program Files (x86)\Windows Kits\10\Assessment and Deployment Kit\Windows Preinstallation Environment”
+dir C:\bootcd\mount
 
-dism /apply-image /imagefile:C:\images\Win10ADK.wim /name:WinPE /applydir:“C:\Program Files (x86)\Windows Kits\10\Assessment and Deployment Kit\Windows Preinstallation Environment”
+dir C:\bootcd\mount\dism.exe /s
 
-dir “C:\Program Files (x86)\Windows Kits\10\Assessment and Deployment Kit\Windows Preinstallation Environment”
+dism /unmount-image /mountdir:C:\bootcd\mount /discard
+
+MakeWinPEMedia.cmd /iso C:\bootcd C:\winpe.iso
